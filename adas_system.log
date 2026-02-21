@@ -1,0 +1,145 @@
+2026-02-03 10:56:37,549 - ADAS - INFO - ================================================================================
+2026-02-03 10:56:37,549 - ADAS - INFO - Initializing ADAS System...
+2026-02-03 10:56:37,549 - ADAS - INFO - ================================================================================
+2026-02-03 10:56:37,549 - ADAS - INFO - 
+[Layer 1] Initializing production-locked modules...
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ Level1TemporalPipeline initialized (PRODUCTION-LOCKED)
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ MasterFusionEngine initialized (PRODUCTION-LOCKED)
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ HazardDetector initialized
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ BlindspotAnalyzer initialized
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ DriverMonitor initialized
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ VehicleBehaviorAnalyzer initialized
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ V2VCommEngine initialized
+2026-02-03 10:56:37,549 - ADAS - INFO - 
+[Layer 2] Creating risk adapters...
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ TemporalRiskAdapter created
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ HazardRiskAdapter created
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ BlindspotRiskAdapter created
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ DriverMonitorRiskAdapter created
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ VehicleBehaviorRiskAdapter created
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ V2VRiskAdapter created
+2026-02-03 10:56:37,549 - ADAS - INFO - 
+[Layer 3] Configuring integrated risk engine...
+2026-02-03 10:56:37,549 - ADAS - INFO - IntegratedRiskEngine initialized
+2026-02-03 10:56:37,549 - ADAS - INFO - Registered adapter: temporal
+2026-02-03 10:56:37,549 - ADAS - INFO - Registered adapter: hazard
+2026-02-03 10:56:37,549 - ADAS - INFO - Registered adapter: blindspot
+2026-02-03 10:56:37,549 - ADAS - INFO - Registered adapter: driver
+2026-02-03 10:56:37,549 - ADAS - INFO - Registered adapter: vehicle
+2026-02-03 10:56:37,549 - ADAS - INFO - Registered adapter: v2v
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ All risk adapters registered
+2026-02-03 10:56:37,549 - ADAS - INFO - 
+[Layer 4] Initializing decision engine...
+2026-02-03 10:56:37,549 - ADAS - INFO - DecisionEngine initialized
+2026-02-03 10:56:37,549 - ADAS - INFO -   ✓ DecisionEngine initialized
+2026-02-03 10:56:37,550 - ADAS - INFO - 
+[Layer 5] Creating integrated pipeline...
+2026-02-03 10:56:37,550 - ADAS - INFO - IntegratedADASPipeline initialized
+2026-02-03 10:56:37,550 - ADAS - INFO -   ✓ IntegratedADASPipeline created
+2026-02-03 10:56:37,550 - ADAS - INFO - 
+================================================================================
+2026-02-03 10:56:37,550 - ADAS - INFO - ADAS System initialization COMPLETE
+2026-02-03 10:56:37,550 - ADAS - INFO - ================================================================================
+2026-02-03 10:56:37,550 - ADAS - INFO - 
+================================================================================
+2026-02-03 10:56:37,550 - ADAS - INFO - Starting driving simulation...
+2026-02-03 10:56:37,550 - ADAS - INFO - ================================================================================
+
+2026-02-03 10:56:37,550 - ADAS - INFO - ADAS system ACTIVATED
+2026-02-03 10:56:37,550 - ADAS - INFO - 
+--- Frame 1 ---
+2026-02-03 10:56:37,550 - ADAS - INFO - Decision: MEDIUM risk (0.356) -> WARNING
+2026-02-03 10:56:37,550 - ADAS - INFO -   Fused Risk: 0.356 (MEDIUM)
+2026-02-03 10:56:37,550 - ADAS - INFO -   Individual Risks: {'temporal': 0.7, 'hazard': 0.542556273766025, 'blindspot': 0.49976575899456643, 'driver': 0.392746876456178, 'vehicle': 0.0, 'v2v': 0.0}
+2026-02-03 10:56:37,550 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:37,550 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:37,550 - ADAS - INFO -   Processing Time: 0.09ms
+2026-02-03 10:56:37,650 - ADAS - INFO - 
+--- Frame 2 ---
+2026-02-03 10:56:37,650 - ADAS - INFO - Decision: MEDIUM risk (0.264) -> WARNING
+2026-02-03 10:56:37,650 - ADAS - INFO -   Fused Risk: 0.264 (MEDIUM)
+2026-02-03 10:56:37,650 - ADAS - INFO -   Individual Risks: {'temporal': 0.7, 'hazard': 0.5133353432832041, 'blindspot': 0.2601600754218312, 'driver': 0.11329510870337467, 'vehicle': 0.0, 'v2v': 0.0}
+2026-02-03 10:56:37,651 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:37,651 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:37,651 - ADAS - INFO -   Processing Time: 0.15ms
+2026-02-03 10:56:37,756 - ADAS - INFO - 
+--- Frame 3 ---
+2026-02-03 10:56:37,756 - ADAS - INFO - Decision: MEDIUM risk (0.374) -> WARNING
+2026-02-03 10:56:37,756 - ADAS - INFO -   Fused Risk: 0.374 (MEDIUM)
+2026-02-03 10:56:37,756 - ADAS - INFO -   Individual Risks: {'temporal': 0.7, 'hazard': 0.0, 'blindspot': 0.542275598770687, 'driver': 0.29920168832018795, 'vehicle': 0.0, 'v2v': 0.7}
+2026-02-03 10:56:37,756 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:37,756 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:37,757 - ADAS - INFO -   Processing Time: 0.24ms
+2026-02-03 10:56:37,859 - ADAS - INFO - 
+--- Frame 4 ---
+2026-02-03 10:56:37,860 - ADAS - INFO - Decision: MEDIUM risk (0.347) -> WARNING
+2026-02-03 10:56:37,860 - ADAS - INFO -   Fused Risk: 0.347 (MEDIUM)
+2026-02-03 10:56:37,860 - ADAS - INFO -   Individual Risks: {'temporal': 0.7, 'hazard': 0.0, 'blindspot': 0.6213370708529421, 'driver': 0.0589221406185628, 'vehicle': 0.0, 'v2v': 0.7}
+2026-02-03 10:56:37,860 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:37,860 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:37,860 - ADAS - INFO -   Processing Time: 0.51ms
+2026-02-03 10:56:37,965 - ADAS - INFO - 
+--- Frame 5 ---
+2026-02-03 10:56:37,966 - ADAS - INFO - Decision: LOW risk (0.242) -> NONE
+2026-02-03 10:56:37,966 - ADAS - INFO -   Fused Risk: 0.242 (LOW)
+2026-02-03 10:56:37,966 - ADAS - INFO -   Individual Risks: {'temporal': 0.95, 'hazard': 0.0, 'blindspot': 0.0, 'driver': 0.30081615729658956, 'vehicle': 0.2, 'v2v': 0.0}
+2026-02-03 10:56:37,966 - ADAS - INFO -   Intervention: NONE
+2026-02-03 10:56:37,966 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:37,966 - ADAS - INFO -   Processing Time: 0.11ms
+2026-02-03 10:56:38,071 - ADAS - INFO - 
+--- Frame 6 ---
+2026-02-03 10:56:38,071 - ADAS - INFO - Decision: LOW risk (0.195) -> NONE
+2026-02-03 10:56:38,071 - ADAS - INFO -   Fused Risk: 0.195 (LOW)
+2026-02-03 10:56:38,071 - ADAS - INFO -   Individual Risks: {'temporal': 0.95, 'hazard': 0.0, 'blindspot': 0.0021548975319371166, 'driver': 0.21731378674699384, 'vehicle': 0.0, 'v2v': 0.0}
+2026-02-03 10:56:38,071 - ADAS - INFO -   Intervention: NONE
+2026-02-03 10:56:38,071 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:38,071 - ADAS - INFO -   Processing Time: 0.16ms
+2026-02-03 10:56:38,177 - ADAS - INFO - 
+--- Frame 7 ---
+2026-02-03 10:56:38,177 - ADAS - INFO - Decision: LOW risk (0.235) -> NONE
+2026-02-03 10:56:38,178 - ADAS - INFO -   Fused Risk: 0.235 (LOW)
+2026-02-03 10:56:38,178 - ADAS - INFO -   Individual Risks: {'temporal': 0.95, 'hazard': 0.0, 'blindspot': 0.0, 'driver': 0.460488768645992, 'vehicle': 0.0, 'v2v': 0.0}
+2026-02-03 10:56:38,178 - ADAS - INFO -   Intervention: NONE
+2026-02-03 10:56:38,178 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:38,178 - ADAS - INFO -   Processing Time: 0.46ms
+2026-02-03 10:56:38,279 - ADAS - INFO - 
+--- Frame 8 ---
+2026-02-03 10:56:38,279 - ADAS - INFO - Decision: MEDIUM risk (0.275) -> WARNING
+2026-02-03 10:56:38,280 - ADAS - INFO -   Fused Risk: 0.275 (MEDIUM)
+2026-02-03 10:56:38,280 - ADAS - INFO -   Individual Risks: {'temporal': 0.95, 'hazard': 0.0, 'blindspot': 0.3148731959641564, 'driver': 0.3828724486386407, 'vehicle': 0.0, 'v2v': 0.0}
+2026-02-03 10:56:38,280 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:38,280 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:38,280 - ADAS - INFO -   Processing Time: 0.29ms
+2026-02-03 10:56:38,383 - ADAS - INFO - 
+--- Frame 9 ---
+2026-02-03 10:56:38,383 - ADAS - INFO - Decision: MEDIUM risk (0.342) -> WARNING
+2026-02-03 10:56:38,383 - ADAS - INFO -   Fused Risk: 0.342 (MEDIUM)
+2026-02-03 10:56:38,383 - ADAS - INFO -   Individual Risks: {'temporal': 0.95, 'hazard': 0.0, 'blindspot': 0.0, 'driver': 0.40338545411297416, 'vehicle': 0.0, 'v2v': 0.7}
+2026-02-03 10:56:38,383 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:38,383 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:38,383 - ADAS - INFO -   Processing Time: 0.17ms
+2026-02-03 10:56:38,485 - ADAS - INFO - 
+--- Frame 10 ---
+2026-02-03 10:56:38,485 - ADAS - INFO - Decision: MEDIUM risk (0.418) -> WARNING
+2026-02-03 10:56:38,486 - ADAS - INFO -   Fused Risk: 0.418 (MEDIUM)
+2026-02-03 10:56:38,486 - ADAS - INFO -   Individual Risks: {'temporal': 0.95, 'hazard': 0.0, 'blindspot': 0.3225734953643943, 'driver': 0.3338142342249736, 'vehicle': 0.2, 'v2v': 0.7}
+2026-02-03 10:56:38,486 - ADAS - INFO -   Intervention: WARNING
+2026-02-03 10:56:38,486 - ADAS - INFO -   Brake: 0.00, Steering: 0.00
+2026-02-03 10:56:38,486 - ADAS - INFO -   Processing Time: 0.16ms
+2026-02-03 10:56:38,590 - ADAS - INFO - DecisionEngine reset
+2026-02-03 10:56:38,590 - ADAS - INFO - ADAS system DEACTIVATED
+2026-02-03 10:56:38,590 - ADAS - INFO - 
+================================================================================
+2026-02-03 10:56:38,591 - ADAS - INFO - System Diagnostics
+2026-02-03 10:56:38,591 - ADAS - INFO - ================================================================================
+2026-02-03 10:56:38,591 - ADAS - INFO - 
+Frames Processed: 10
+2026-02-03 10:56:38,591 - ADAS - INFO - Average Processing Time: 0.23ms
+2026-02-03 10:56:38,591 - ADAS - INFO - Max Processing Time: 0.51ms
+2026-02-03 10:56:38,591 - ADAS - INFO - 
+Decision Statistics:
+2026-02-03 10:56:38,591 - ADAS - INFO -   num_decisions: 0
+2026-02-03 10:56:38,591 - ADAS - INFO - 
+================================================================================
+2026-02-03 10:56:38,591 - ADAS - INFO - ADAS System demonstration completed successfully!
+2026-02-03 10:56:38,591 - ADAS - INFO - ================================================================================

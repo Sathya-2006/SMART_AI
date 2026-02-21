@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAS Command Center</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+
+        <!-- ================= HEADER ================= -->
+        <header class="system-header">
+            <div class="header-left">
+                <h1 class="system-title">ADAS COMMAND CENTER</h1>
+
+                <div class="system-indicators">
+                    <div class="indicator">
+                        <span class="indicator-dot dot-disconnected" id="camera-status-dot"></span>
+                        <span class="indicator-label">CAMERA</span>
+                        <span class="indicator-value" id="camera-status">--</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-dot dot-disconnected" id="adas-status-dot"></span>
+                        <span class="indicator-label">ADAS</span>
+                        <span class="indicator-value" id="adas-status">--</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-dot dot-disconnected" id="gps-status-dot"></span>
+                        <span class="indicator-label">GPS</span>
+                        <span class="indicator-value" id="gps-status">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="latency-display">
+                    <span class="latency-label">LATENCY</span>
+                    <span class="latency-value" id="latency-value">-- ms</span>
+                </div>
+                <div class="system-mode mode-safe" id="system-mode">SAFE</div>
+            </div>
+        </header>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="main-content">
+
+            <!-- LEFT COLUMN -->
+            <section class="left-column">
+
+                <!-- CAMERA FEEDS -->
+                <div class="camera-section">
+
+                    <!-- EXTERIOR CAMERA -->
+                    <div class="camera-feed">
+                        <div class="camera-wrapper">
+                            <img
+                                src="http://localhost:8000/exterior_feed"
+                                alt="Exterior Camera Feed"
+                                class="camera-stream"
+                                id="exterior-feed"
+                                onerror="this.style.display='none'; document.getElementById('exterior-placeholder').style.display='flex';"
+                            >
+                            <div id="exterior-placeholder" class="camera-placeholder" style="display:none;">
+                                <span>EXTERIOR CAMERA</span>
+                                <small>Initialising…</small>
+                            </div>
+                            <div class="camera-overlay">
+                                <div class="camera-label">EXTERIOR CAMERA</div>
+                                <div class="camera-subtitle">Hazard Detection</div>
+                                <div class="camera-status-indicator" id="exterior-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INTERIOR CAMERA -->
+                    <div class="camera-feed">
+                        <div class="camera-wrapper">
+                            <img
+                                src="http://localhost:8000/interior_feed"
+                                alt="Interior Camera Feed"
+                                class="camera-stream"
+                                id="interior-feed"
+                                onerror="this.style.display='none'; document.getElementById('interior-placeholder').style.display='flex';"
+                            >
+                            <div id="interior-placeholder" class="camera-placeholder" style="display:none;">
+                                <span>INTERIOR CAMERA</span>
+                                <small>Initialising…</small>
+                            </div>
+                            <div class="camera-overlay">
+                                <div class="camera-label">INTERIOR CAMERA</div>
+                                <div class="camera-subtitle">Driver Monitoring</div>
+                                <div class="camera-status-indicator" id="interior-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- GPS SECTION -->
+                <div class="gps-section">
+                    <h2 class="section-title">LIVE GPS DATA</h2>
+                    <div class="gps-data-grid">
+                        <div class="gps-data-item">
+                            <span class="gps-label">LATITUDE</span>
+                            <span class="gps-value" id="gps-lat">--</span>
+                        </div>
+                        <div class="gps-data-item">
+                            <span class="gps-label">LONGITUDE</span>
+                            <span class="gps-value" id="gps-lng">--</span>
+                        </div>
+                        <div class="gps-data-item">
+                            <span class="gps-label">SPEED</span>
+                            <span class="gps-value" id="gps-speed">--</span>
+                            <span class="gps-unit">km/h</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT COLUMN -->
+            <section class="right-column">
+
+                <!-- OVERALL RISK GAUGE -->
+                <div class="risk-gauge-container">
+                    <h2 class="section-title">OVERALL RISK ASSESSMENT</h2>
+                    <div class="risk-gauge">
+                        <svg class="gauge-svg" viewBox="0 0 200 200">
+                            <circle
+                                class="gauge-background"
+                                cx="100" cy="100" r="85"
+                                fill="none"
+                                stroke="#1a1a1a"
+                                stroke-width="12"
+                            />
+                            <circle
+                                class="gauge-progress"
+                                id="gauge-progress"
+                                cx="100" cy="100" r="85"
+                                fill="none"
+                                stroke="#22c55e"
+                                stroke-width="12"
+                                stroke-linecap="round"
+                                stroke-dasharray="534"
+                                stroke-dashoffset="534"
+                                transform="rotate(-90 100 100)"
+                                style="transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease;"
+                            />
+                        </svg>
+                        <div class="gauge-center">
+                            <div class="gauge-value" id="overall-risk-value">0</div>
+                            <div class="gauge-label">RISK LEVEL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALERTS PANEL -->
+                <div class="alerts-container">
+                    <h2 class="section-title">SYSTEM ALERTS</h2>
+                    <div class="alerts-list" id="alerts-list">
+                        <div class="alert-item alert-safe">
+                            <div class="alert-icon">✓</div>
+                            <div class="alert-content">
+                                <div class="alert-level">SAFE</div>
+                                <div class="alert-message">All systems nominal</div>
+                            </div>
+                            <div class="alert-time"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- ================= METRICS BAR ================= -->
+        <footer class="metrics-bar">
+
+            <div class="metric-card" id="metric-speed">
+                <div class="metric-label">VEHICLE SPEED</div>
+                <div class="metric-value">
+                    <span id="metric-speed-value">0</span>
+                    <span class="metric-unit">km/h</span>
+                </div>
+            </div>
+
+            <div class="metric-card safe" id="metric-collision">
+                <div class="metric-label">COLLISION RISK</div>
+                <div class="metric-value">
+                    <span id="metric-collision-value">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+
+            <div class="metric-card safe" id="metric-lane">
+                <div class="metric-label">LANE DEPARTURE</div>
+                <div class="metric-value">
+                    <span id="metric-lane-value">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+
+            <div class="metric-card safe" id="metric-drowsiness">
+                <div class="metric-label">DRIVER DROWSINESS</div>
+                <div class="metric-value">
+                    <span id="metric-drowsiness-value">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+
+            <div class="metric-card" id="metric-environment">
+                <div class="metric-label">ENVIRONMENT RISK</div>
+                <div class="metric-value">
+                    <span id="metric-environment-value">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+
+            <div class="metric-card" id="metric-v2v">
+                <div class="metric-label">V2V RISK</div>
+                <div class="metric-value">
+                    <span id="metric-v2v-value">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+
+            <div class="metric-card" id="metric-overtake">
+                <div class="metric-label">OVERTAKE RISK</div>
+                <div class="metric-value">
+                    <span id="metric-overtake-value">0</span>
+                    <span class="metric-unit">%</span>
+                </div>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- ALERT SOUND -->
+    <audio id="collisionAlertSound" src="sounds/alert.mp3" preload="auto"></audio>
+
+    <!--
+        SCRIPT LOAD ORDER IS CRITICAL:
+          1. wsManager.js  — creates window.wsManager and opens WS connection
+          2. dashboard.js  — subscribes to wsManager events and wires DOM
+
+        NOTE: live-metrics.js was removed — it was a simulator that
+        overrode real backend data. All metrics now come from ws://localhost:8000/ws
+    -->
+    <script src="wsManager.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

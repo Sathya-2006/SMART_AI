@@ -1,0 +1,16 @@
+# Virtual environments
+venv/
+.env/
+__pycache__/
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+
+# macOS
+.DS_Store
+
+# Large binaries
+*.so
+*.dylib
